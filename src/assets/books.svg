@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="Trei cărți cartoonish suprapuse">
+  <defs>
+    <linearGradient id="gPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b5cff" />
+      <stop offset="100%" stop-color="#5d26d9" />
+    </linearGradient>
+    <linearGradient id="gCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b" />
+      <stop offset="100%" stop-color="#d6345c" />
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4da3ff" />
+      <stop offset="100%" stop-color="#225ce0" />
+    </linearGradient>
+    <linearGradient id="gAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffc857" />
+      <stop offset="100%" stop-color="#f28c28" />
+    </linearGradient>
+    <linearGradient id="gPages" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="75%" stop-color="#f4efff" />
+      <stop offset="100%" stop-color="#ddd2f7" />
+    </linearGradient>
+  </defs>
+
+  
+  <g transform="translate(180 172) rotate(-1.5) translate(-180 -172)">
+    <rect x="44" y="144" width="272" height="44" rx="13" fill="url(#gCoral)" stroke="#24144a" stroke-width="3.5" />
+    <path d="M56 151 H304 V179 H56 C51 179, 51 151, 56 151 Z" fill="url(#gPages)" stroke="#24144a" stroke-width="2.5" />
+    <line x1="60" y1="158" x2="300" y2="158" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="60" y1="165" x2="300" y2="165" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="60" y1="172" x2="300" y2="172" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <rect x="44" y="143" width="272" height="10" rx="5" fill="url(#gCoral)" stroke="#24144a" stroke-width="3" />
+    <line x1="58" y1="146.5" x2="145" y2="146.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  
+  <g transform="translate(184 124) rotate(2.2) translate(-184 -124)">
+    <rect x="72" y="100" width="224" height="40" rx="12" fill="url(#gBlue)" stroke="#24144a" stroke-width="3.5" />
+    <path d="M83 107 H285 V132 H83 C78 132, 78 107, 83 107 Z" fill="url(#gPages)" stroke="#24144a" stroke-width="2.5" />
+    <line x1="87" y1="113" x2="281" y2="113" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="87" y1="119" x2="281" y2="119" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="87" y1="125" x2="281" y2="125" stroke="#9e8ec4" stroke-width="1.8" stroke-linecap="round" />
+    <rect x="72" y="99" width="224" height="9.5" rx="4.75" fill="url(#gBlue)" stroke="#24144a" stroke-width="3" />
+    <path d="M118 108 H130 V138 L124 133 L118 138 Z" fill="url(#gAmber)" stroke="#24144a" stroke-width="2.4" stroke-linejoin="round" />
+    <line x1="86" y1="102.5" x2="158" y2="102.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  
+  <g transform="translate(192 80) rotate(-2.5) translate(-192 -80)">
+    <rect x="114" y="60" width="156" height="35" rx="11" fill="url(#gPurple)" stroke="#24144a" stroke-width="3.5" />
+    <path d="M124 66 H260 V87 H124 C120 87, 120 66, 124 66 Z" fill="url(#gPages)" stroke="#24144a" stroke-width="2.5" />
+    <line x1="128" y1="72" x2="256" y2="72" stroke="#9e8ec4" stroke-width="1.7" stroke-linecap="round" />
+    <line x1="128" y1="78" x2="256" y2="78" stroke="#9e8ec4" stroke-width="1.7" stroke-linecap="round" />
+    <line x1="128" y1="83" x2="256" y2="83" stroke="#9e8ec4" stroke-width="1.7" stroke-linecap="round" />
+    <rect x="114" y="59" width="156" height="9" rx="4.5" fill="url(#gPurple)" stroke="#24144a" stroke-width="3" />
+    <line x1="126" y1="62.5" x2="176" y2="62.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.75" />
+  </g>
+</svg>

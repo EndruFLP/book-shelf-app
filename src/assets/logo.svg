@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" role="img" aria-label="BookShelf logo">
+  
+  <rect x="10" y="10" width="100" height="100" rx="22" fill="#5D2CE6" />
+  <path d="M32 36 C42 36, 52 40, 58 45 L58 84 C52 79, 42 76, 32 76 Z
+       M88 36 C78 36, 68 40, 62 45 L62 84 C68 79, 78 76, 88 76 Z
+       M25 44 L25 84 C36 84, 48 87, 58 93
+       M95 44 L95 84 C84 84, 72 87, 62 93" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <path d="M34 38 C43 38, 52 41, 57 46 L57 79 C52 74, 43 72, 34 72 Z
+       M86 38 C77 38, 68 41, 63 46 L63 79 C68 74, 77 72, 86 72 Z" fill="#FFFFFF" />
+
+  
+  <text x="132" y="78" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2">
+    <tspan fill="#FFFFFF">Book</tspan><tspan fill="#6B3DF5">Shelf</tspan>
+  </text>
+</svg>
