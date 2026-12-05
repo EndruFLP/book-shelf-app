@@ -1,0 +1,26 @@
+.search-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	width: min(820px, 100%);
+	padding: 8px 8px 8px 22px;
+	background: #272c4b;
+	color: #e4e8f7;
+}
+
+.search-bar input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	outline: none;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-size: 16px;
+}
+
+.search-bar input::placeholder {
+	color: var(--text-muted);
+}

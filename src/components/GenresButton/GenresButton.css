@@ -1,0 +1,20 @@
+.genres-button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border: 0;
+	background: linear-gradient(90deg, #5011f0 0%, #3103ad 100%);
+	color: #fff;
+	border-radius: 999px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: filter 0.2s ease-in;
+}
+
+.genres-button:hover {
+	filter: brightness(1.2);
+}

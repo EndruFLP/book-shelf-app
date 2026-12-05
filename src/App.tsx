@@ -1,15 +1,17 @@
 import './App.css';
 import Sidebar from './components/Sidebar/Sidebar';
+import SearchBar from './components/SearchBar/SearchBar';
+import HeroPanel from './components/HeroPanel/HeroPanel';
 
 function App() {
-	console.log('App');
-
 	return (
 		<div className="shell">
 			<Sidebar />
-			<main>
-				<h1>Book Shelf</h1>
-				<p>Discover your next great read.</p>
+			<main className="content">
+				<header className="topbar">
+					<SearchBar />
+				</header>
+				<HeroPanel />
 			</main>
 		</div>
 	);
