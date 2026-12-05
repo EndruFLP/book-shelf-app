@@ -26,8 +26,9 @@ function toBook(doc: SearchDoc): Book {
 }
 
 export async function searchBooks(query: string): Promise<SearchResult> {
-	const response = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5`);
-
+	const response = await fetch(
+		`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,cover_i,ratings_average,ratings_count`,
+	);
 	if (!response.ok) {
 		throw new Error('Search failed!');
 	}

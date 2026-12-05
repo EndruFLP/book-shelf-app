@@ -13,3 +13,25 @@
 	align-items: center;
 	gap: 20px;
 }
+
+.book-list {
+	margin-top: 28px;
+}
+
+.book-list h2 {
+	margin: 0 0 16px;
+	font-size: 22px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #ff8a3d;
+}
+
+.book-list h2 span {
+	color: var(--text);
+}
+
+.book-list-grid {
+	display: flex;
+	gap: 18px;
+}

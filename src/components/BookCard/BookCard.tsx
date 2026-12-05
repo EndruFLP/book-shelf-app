@@ -1,0 +1,32 @@
+import { Star } from 'lucide-react';
+import type { Book } from '../../types/book';
+import './BookCard.css';
+
+type BookCardProps = {
+	book: Book;
+};
+
+function BookCard({ book }: BookCardProps) {
+	return (
+		<article className="book-card">
+			{book.coverUrl ? (
+				<img className="book-card-cover" src={book.coverUrl} alt="" />
+			) : (
+				<div className="book-card-cover book-card-cover-empty" />
+			)}
+			<h3>{book.title}</h3>
+			<p>{book.author}</p>
+			<div className="book-card-meta">
+				{book.rating != null && (
+					<>
+						<Star size={14} fill="currentColor" />
+						<span>{book.rating.toFixed(1)}</span>
+						{book.ratingsCount != null && <span className="book-card-count">({book.ratingsCount})</span>}
+					</>
+				)}
+			</div>
+		</article>
+	);
+}
+
+export default BookCard;
