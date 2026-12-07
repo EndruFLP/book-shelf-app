@@ -4,18 +4,24 @@ import './BookCard.css';
 
 type BookCardProps = {
 	book: Book;
+	onOpen: (book: Book) => void;
 };
 
-function BookCard({ book }: BookCardProps) {
+function BookCard({ book, onOpen }: BookCardProps) {
 	return (
-		<article className="book-card">
+		<article className="book-card" onClick={() => onOpen(book)}>
 			<div className="book-card-cover-wrap">
 				{book.coverUrl ? (
 					<img className="book-card-cover" src={book.coverUrl} alt="" />
 				) : (
 					<div className="book-card-cover book-card-cover-empty" />
 				)}
-				<button type="button" className="book-card-favorite" aria-label="Add to favorites">
+				<button
+					type="button"
+					className="book-card-favorite"
+					aria-label="Add to favorites"
+					onClick={(event) => event.stopPropagation()}
+				>
 					<Heart size={16} />
 				</button>
 			</div>

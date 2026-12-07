@@ -9,11 +9,13 @@ import type { Book } from './types/book';
 import BookCard from './components/BookCard/BookCard';
 import { Flame } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
+import BookModal from './components/BookModal/BookModal';
 
 function App() {
 	const [books, setBooks] = useState<Book[]>([]);
 	const [selectedGenre, setSelectedGenre] = useState('All');
 	const [isLoading, setIsLoading] = useState(true);
+	const [openBook, setOpenBook] = useState<Book | null>(null);
 
 	useEffect(() => {
 		getPopularBooks()
@@ -38,7 +40,7 @@ function App() {
 				<GenreFilters selectedGenre={selectedGenre} onSelect={setSelectedGenre} />
 				<section className="book-list">
 					<h2>
-						<Flame size={22} fill="currentColor" />
+						<Flame size={28} fill="currentColor" />
 						<span>Popular Books</span>
 					</h2>
 					<div className="book-list-grid">
@@ -47,10 +49,11 @@ function App() {
 						) : visibleBooks.length === 0 ? (
 							<p className="book-list-empty">No {selectedGenre} books here.</p>
 						) : (
-							visibleBooks.map((book) => <BookCard key={book.id} book={book} />)
+							visibleBooks.map((book) => <BookCard key={book.id} book={book} onOpen={setOpenBook} />)
 						)}
 					</div>
 				</section>
+				{openBook && <BookModal book={openBook} onClose={() => setOpenBook(null)} />}
 			</main>
 		</div>
 	);

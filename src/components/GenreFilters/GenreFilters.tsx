@@ -27,7 +27,7 @@ function GenreFilters({ selectedGenre, onSelect }: GenreFiltersProps) {
 					className={label === selectedGenre ? 'genre-chip is-active' : 'genre-chip'}
 					onClick={() => onSelect(label)}
 				>
-					<Icon size={16} />
+					<Icon size={18} />
 					{label}
 				</button>
 			))}

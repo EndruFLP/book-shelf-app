@@ -4,6 +4,13 @@
 	padding: 10px 10px 14px;
 	border-radius: 16px;
 	background: #16182c;
+	cursor: pointer;
+	box-shadow: none;
+	transition: box-shadow 250ms linear;
+}
+
+.book-card:hover {
+	box-shadow: 1px 1px 7px 2px rgb(183, 166, 255, 1);
 }
 
 .book-card h3 {
@@ -112,11 +119,11 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 28px;
-	height: 28px;
+	width: 35px;
+	height: 35px;
 	border: 0;
 	border-radius: 50%;
-	background: rgba(12, 16, 32, 0.55);
+	background: rgba(12, 16, 32, 0.75);
 	color: #fff;
 	cursor: pointer;
 }
