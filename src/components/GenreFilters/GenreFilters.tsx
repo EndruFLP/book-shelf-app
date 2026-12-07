@@ -1,6 +1,11 @@
 import { BookOpen, CloudLightning, Heart, Landmark, Rocket, Search, Square, Wand } from 'lucide-react';
 import './GenreFilters.css';
 
+type GenreFiltersProps = {
+	selectedGenre: string;
+	onSelect: (label: string) => void;
+};
+
 const genres = [
 	{ id: 'all', label: 'All', subject: '', Icon: Square },
 	{ id: 'fiction', label: 'Fiction', subject: 'fiction', Icon: BookOpen },
@@ -12,11 +17,16 @@ const genres = [
 	{ id: 'history', label: 'History', subject: 'history', Icon: Landmark },
 ];
 
-function GenreFilters() {
+function GenreFilters({ selectedGenre, onSelect }: GenreFiltersProps) {
 	return (
 		<div className="genre-filters">
 			{genres.map(({ id, label, Icon }) => (
-				<button type="button" key={id} className={id === 'all' ? 'genre-chip is-active' : 'genre-chip'}>
+				<button
+					type="button"
+					key={id}
+					className={label === selectedGenre ? 'genre-chip is-active' : 'genre-chip'}
+					onClick={() => onSelect(label)}
+				>
 					<Icon size={16} />
 					{label}
 				</button>

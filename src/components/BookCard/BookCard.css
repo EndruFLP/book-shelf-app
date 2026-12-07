@@ -1,5 +1,5 @@
 .book-card {
-	width: 180px;
+	width: 210px;
 	flex: 0 0 auto;
 	padding: 10px 10px 14px;
 	border-radius: 16px;
@@ -99,4 +99,24 @@
 .book-card-genre-history {
 	background: rgba(202, 138, 4, 0.22);
 	color: #fcd34d;
+}
+
+.book-card-cover-wrap {
+	position: relative;
+}
+
+.book-card-favorite {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(12, 16, 32, 0.55);
+	color: #fff;
+	cursor: pointer;
 }

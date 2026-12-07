@@ -1,4 +1,4 @@
-import { Star } from 'lucide-react';
+import { Star, Heart } from 'lucide-react';
 import type { Book } from '../../types/book';
 import './BookCard.css';
 
@@ -9,11 +9,16 @@ type BookCardProps = {
 function BookCard({ book }: BookCardProps) {
 	return (
 		<article className="book-card">
-			{book.coverUrl ? (
-				<img className="book-card-cover" src={book.coverUrl} alt="" />
-			) : (
-				<div className="book-card-cover book-card-cover-empty" />
-			)}
+			<div className="book-card-cover-wrap">
+				{book.coverUrl ? (
+					<img className="book-card-cover" src={book.coverUrl} alt="" />
+				) : (
+					<div className="book-card-cover book-card-cover-empty" />
+				)}
+				<button type="button" className="book-card-favorite" aria-label="Add to favorites">
+					<Heart size={16} />
+				</button>
+			</div>
 			<h3>{book.title}</h3>
 			<p>{book.author}</p>
 			<div className="book-card-meta">

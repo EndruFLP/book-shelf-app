@@ -61,3 +61,20 @@ export async function searchBooks(query: string): Promise<SearchResult> {
 		books: data.docs.map(toBook),
 	};
 }
+
+export async function getPopularBooks(): Promise<Book[]> {
+	const response = await fetch(
+		`https://openlibrary.org/search.json?q=language:eng&sort=already_read&limit=50&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
+	);
+
+	if (!response.ok) {
+		throw new Error('Search failed!');
+	}
+
+	const data: SearchResponse = await response.json();
+
+	return data.docs
+		.map(toBook)
+		.filter((book) => book.rating >= 4)
+		.slice(0, 30);
+}
