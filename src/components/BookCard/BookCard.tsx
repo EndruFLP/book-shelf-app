@@ -24,6 +24,9 @@ function BookCard({ book }: BookCardProps) {
 						{book.ratingsCount != null && <span className="book-card-count">({book.ratingsCount})</span>}
 					</>
 				)}
+				{book.genre && (
+					<span className={`book-card-genre book-card-genre-${book.genre.toLowerCase()}`}>{book.genre}</span>
+				)}
 			</div>
 		</article>
 	);

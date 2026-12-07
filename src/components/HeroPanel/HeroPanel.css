@@ -28,17 +28,17 @@
 }
 
 .hero-panel-button {
-	display: inline-flex;
-	align-items: center;
+	display: flex;
+	align-items: flex-end;
 	gap: 8px;
 	margin-top: 24px;
-	padding: 12px 18px;
+	padding: 10px 18px 12px 18px;
 	border: 0;
 	border-radius: 999px;
 	background: var(--yellow);
 	color: #1a1408;
 	font: inherit;
-	font-size: 15px;
+	font-size: 18px;
 	font-weight: 700;
 	cursor: pointer;
 	transition: 0.2s ease-in;

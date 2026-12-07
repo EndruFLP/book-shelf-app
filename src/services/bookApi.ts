@@ -7,12 +7,32 @@ type SearchDoc = {
 	cover_i: number;
 	ratings_average: number;
 	ratings_count: number;
+	subject?: string[];
 };
 
 type SearchResponse = {
 	numFound: number;
 	docs: SearchDoc[];
 };
+
+const genreLabels = [
+	{ match: 'science fiction', label: 'Sci-Fi' },
+	{ match: 'fantasy', label: 'Fantasy' },
+	{ match: 'mystery', label: 'Mystery' },
+	{ match: 'romance', label: 'Romance' },
+	{ match: 'thriller', label: 'Thriller' },
+	{ match: 'dystop', label: 'Dystopian' },
+	{ match: 'history', label: 'History' },
+	{ match: 'fiction', label: 'Fiction' },
+];
+function toGenre(subjects?: string[]) {
+	if (!subjects) {
+		return null;
+	}
+	const names = subjects.map((subject) => subject.toLowerCase());
+	const found = genreLabels.find(({ match }) => names.some((name) => name === match || name.startsWith(match)));
+	return found ? found.label : null;
+}
 
 function toBook(doc: SearchDoc): Book {
 	return {
@@ -22,12 +42,13 @@ function toBook(doc: SearchDoc): Book {
 		coverUrl: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : null,
 		rating: doc.ratings_average ?? null,
 		ratingsCount: doc.ratings_count ?? null,
+		genre: toGenre(doc.subject),
 	};
 }
 
 export async function searchBooks(query: string): Promise<SearchResult> {
 	const response = await fetch(
-		`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,cover_i,ratings_average,ratings_count`,
+		`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
 	);
 	if (!response.ok) {
 		throw new Error('Search failed!');

@@ -5,6 +5,7 @@ export type Book = {
 	coverUrl: string | null;
 	rating: number;
 	ratingsCount: number | null;
+	genre: string | null;
 };
 
 export type SearchResult = {

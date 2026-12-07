@@ -51,3 +51,52 @@
 	color: var(--yellow);
 	font-size: 13px;
 }
+
+.book-card-genre {
+	margin-left: auto;
+	border-radius: 999px;
+	padding: 4px 10px;
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.book-card-genre-fantasy {
+	background: rgba(124, 92, 255, 0.22);
+	color: #c4b5fd;
+}
+
+.book-card-genre-dystopian {
+	background: rgba(34, 168, 196, 0.22);
+	color: #7ee7f5;
+}
+
+.book-card-genre-sci-fi {
+	background: rgba(34, 170, 110, 0.22);
+	color: #86efac;
+}
+
+.book-card-genre-mystery {
+	background: rgba(210, 120, 60, 0.22);
+	color: #fdba74;
+}
+
+.book-card-genre-fiction {
+	background: rgba(59, 130, 246, 0.22);
+	color: #93c5fd;
+}
+
+.book-card-genre-romance {
+	background: rgba(219, 80, 140, 0.22);
+	color: #f9a8d4;
+}
+
+.book-card-genre-thriller {
+	background: rgba(220, 70, 70, 0.22);
+	color: #fca5a5;
+}
+
+.book-card-genre-history {
+	background: rgba(202, 138, 4, 0.22);
+	color: #fcd34d;
+}

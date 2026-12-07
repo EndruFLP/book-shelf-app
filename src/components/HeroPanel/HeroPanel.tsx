@@ -11,7 +11,7 @@ function HeroPanel() {
 			<p>Explore thousands of books, save your favorites and build your personal library.</p>
 			<button type="button" className="hero-panel-button">
 				Start Exploring
-				<ArrowRight size={16} />
+				<ArrowRight size={18} />
 			</button>
 		</section>
 	);
