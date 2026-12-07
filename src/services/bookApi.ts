@@ -59,6 +59,7 @@ export async function searchBooks(query: string): Promise<SearchResult> {
 	}
 
 	const data: SearchResponse = await response.json();
+	console.log('ALL BOOKS=====', data);
 
 	return {
 		total: data.numFound,
@@ -76,6 +77,7 @@ export async function getPopularBooks(): Promise<Book[]> {
 	}
 
 	const data: SearchResponse = await response.json();
+	console.log('POPULAR BOOKS=====', data);
 
 	return data.docs
 		.map(toBook)
@@ -89,6 +91,7 @@ export async function getBookDescription(id: string): Promise<string | null> {
 		throw new Error('Book failed!');
 	}
 	const data: WorkResponse = await response.json();
+	console.log('DESCRIPTION=====', data);
 	if (!data.description) {
 		return null;
 	}
