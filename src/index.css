@@ -31,3 +31,27 @@ body {
 	font-family: var(--font);
 }
 
+/* SCROLL BARS */
+
+.content,
+.book-modal p {
+	scrollbar-width: thin;
+	scrollbar-color: var(--accent) transparent;
+}
+
+.content::-webkit-scrollbar-track,
+.book-modal p::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb,
+.book-modal p::-webkit-scrollbar-thumb {
+	background: var(--accent);
+	border-radius: 999px;
+}
+
+.content::-webkit-scrollbar-thumb:hover,
+.book-modal p::-webkit-scrollbar-thumb:hover {
+	background: var(--light-accent);
+}
+

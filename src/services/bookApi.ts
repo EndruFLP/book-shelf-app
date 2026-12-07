@@ -15,6 +15,10 @@ type SearchResponse = {
 	docs: SearchDoc[];
 };
 
+type WorkResponse = {
+	description?: string | { value?: string };
+};
+
 const genreLabels = [
 	{ match: 'science fiction', label: 'Sci-Fi' },
 	{ match: 'fantasy', label: 'Fantasy' },
@@ -77,4 +81,19 @@ export async function getPopularBooks(): Promise<Book[]> {
 		.map(toBook)
 		.filter((book) => book.rating >= 4)
 		.slice(0, 30);
+}
+
+export async function getBookDescription(id: string): Promise<string | null> {
+	const response = await fetch(`https://openlibrary.org${id}.json`);
+	if (!response.ok) {
+		throw new Error('Book failed!');
+	}
+	const data: WorkResponse = await response.json();
+	if (!data.description) {
+		return null;
+	}
+	if (typeof data.description === 'string') {
+		return data.description;
+	}
+	return data.description.value ?? null;
 }
