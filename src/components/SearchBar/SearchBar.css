@@ -24,3 +24,10 @@
 .search-bar input::placeholder {
 	color: var(--text-muted);
 }
+
+.search-bar-delete {
+	border: none;
+	background: transparent;
+	color: var(--accent);
+	cursor: pointer;
+}

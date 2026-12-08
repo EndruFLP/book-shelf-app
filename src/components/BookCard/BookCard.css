@@ -129,5 +129,5 @@
 }
 
 .book-card-favorite.is-active {
-	color: var(--close);
+	color: #ee4aa4;
 }

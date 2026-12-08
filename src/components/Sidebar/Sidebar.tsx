@@ -17,6 +17,7 @@ function Sidebar({ onNavigate }: SidebarProps) {
 					to="/"
 					end
 					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+					onClick={onNavigate}
 				>
 					<House size={20} />
 					Home
@@ -24,6 +25,7 @@ function Sidebar({ onNavigate }: SidebarProps) {
 				<NavLink
 					to="/favorites"
 					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+					onClick={onNavigate}
 				>
 					<Heart size={20} />
 					Favorites
