@@ -4,10 +4,10 @@ import SearchBar from './components/SearchBar/SearchBar';
 import HeroPanel from './components/HeroPanel/HeroPanel';
 import GenreFilters from './components/GenreFilters/GenreFilters';
 import { useEffect, useState } from 'react';
-import { getPopularBooks, searchBooks } from './services/bookApi';
+import { getBooks, searchBooks } from './services/bookApi';
 import type { Book, ReadingStatus } from './types/book';
 import BookCard from './components/BookCard/BookCard';
-import { BookOpen, ChartColumn, Flame, Heart, Search } from 'lucide-react';
+import { BookOpen, ChartColumn, Heart, Library, Search } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
 import BookModal from './components/BookModal/BookModal';
 import { useLocation } from 'react-router-dom';
@@ -27,6 +27,9 @@ function App() {
 	});
 	const [query, setQuery] = useState('');
 	const [searchResults, setSearchResults] = useState<Book[] | null>(null);
+	const [bookPage, setBookPage] = useState(1);
+	const [totalBooks, setTotalBooks] = useState(0);
+	const [isLoadingMore, setIsLoadingMore] = useState(false);
 
 	const { pathname } = useLocation();
 	const page =
@@ -130,17 +133,35 @@ function App() {
 	}, [savedFavorites, readingStatus]);
 
 	useEffect(() => {
-		getPopularBooks()
-			.then((popular) => {
-				setBooks(popular);
+		getBooks(1)
+			.then((result) => {
+				setBooks(result.books);
+				setTotalBooks(result.total);
 			})
 			.finally(() => {
 				setIsLoading(false);
 			});
 	}, []);
 
-	let title = 'Popular Books';
-	let icon = <Flame size={20} color="#ff8a3d" fill="var(--close)" />;
+	function loadMore() {
+		const nextPage = bookPage + 1;
+		setIsLoadingMore(true);
+		getBooks(nextPage)
+			.then((result) => {
+				setBooks((current) => {
+					const ids = new Set(current.map((book) => book.id));
+					return [...current, ...result.books.filter((book) => !ids.has(book.id))];
+				});
+				setTotalBooks(result.total);
+				setBookPage(nextPage);
+			})
+			.finally(() => {
+				setIsLoadingMore(false);
+			});
+	}
+
+	let title = 'All Books';
+	let icon = <Library size={20} color="var(--accent)" />;
 	let emptyMessage = `No ${selectedGenre} books here.`;
 
 	if (page === 'favorites') {
@@ -198,6 +219,11 @@ function App() {
 							))
 						)}
 					</div>
+					{page === 'home' && !trimmedQuery && !isLoading && books.length < totalBooks && (
+						<button type="button" className="load-more" onClick={loadMore} disabled={isLoadingMore}>
+							{isLoadingMore ? 'Loading...' : 'Load more'}
+						</button>
+					)}
 				</section>
 				{openBook && (
 					<BookModal

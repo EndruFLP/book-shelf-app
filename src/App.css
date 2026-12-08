@@ -50,3 +50,21 @@
 	color: var(--text-muted);
 	font-size: 22px;
 }
+
+.load-more {
+	margin: 22px auto 0;
+	padding: 12px 28px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--text);
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.load-more:disabled {
+	cursor: default;
+	opacity: 0.7;
+}

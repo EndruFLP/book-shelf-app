@@ -67,9 +67,9 @@ export async function searchBooks(query: string): Promise<SearchResult> {
 	};
 }
 
-export async function getPopularBooks(): Promise<Book[]> {
+export async function getBooks(page: number): Promise<SearchResult> {
 	const response = await fetch(
-		`https://openlibrary.org/search.json?q=language:eng&sort=already_read&limit=50&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
+		`https://openlibrary.org/search.json?q=language:eng&sort=already_read&limit=50&page=${page}&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
 	);
 
 	if (!response.ok) {
@@ -77,12 +77,11 @@ export async function getPopularBooks(): Promise<Book[]> {
 	}
 
 	const data: SearchResponse = await response.json();
-	console.log('POPULAR BOOKS=====', data);
 
-	return data.docs
-		.map(toBook)
-		.filter((book) => book.rating >= 4)
-		.slice(0, 30);
+	return {
+		total: data.numFound,
+		books: data.docs.map(toBook),
+	};
 }
 
 export async function getBookDescription(id: string): Promise<string | null> {
