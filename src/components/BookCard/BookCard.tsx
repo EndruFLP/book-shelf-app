@@ -6,7 +6,7 @@ type BookCardProps = {
 	book: Book;
 	onOpen: (book: Book) => void;
 	isFavorite: boolean;
-	onFavorite: (id: string) => void;
+	onFavorite: (book: Book) => void;
 };
 
 function BookCard({ book, onOpen, isFavorite, onFavorite }: BookCardProps) {
@@ -24,7 +24,7 @@ function BookCard({ book, onOpen, isFavorite, onFavorite }: BookCardProps) {
 					aria-label="Add to favorites"
 					onClick={(event) => {
 						event.stopPropagation();
-						onFavorite(book.id);
+						onFavorite(book);
 					}}
 				>
 					<Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} />

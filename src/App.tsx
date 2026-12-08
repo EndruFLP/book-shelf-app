@@ -21,6 +21,10 @@ function App() {
 		const saved = localStorage.getItem('favoriteIds');
 		return saved ? JSON.parse(saved) : [];
 	});
+	const [savedFavorites, setSavedFavorites] = useState<Book[]>(() => {
+		const saved = localStorage.getItem('savedFavorites');
+		return saved ? JSON.parse(saved) : [];
+	});
 	const [readingStatus, setReadingStatus] = useState<Record<string, ReadingStatus>>(() => {
 		const saved = localStorage.getItem('readingStatus');
 		return saved ? JSON.parse(saved) : {};
@@ -39,7 +43,7 @@ function App() {
 					: 'home';
 	const trimmedQuery = query.trim();
 
-	const favoriteBooks = books.filter((book) => favoriteIds.includes(book.id)).filter(matchesQuery);
+	const favoriteBooks = savedFavorites.filter(matchesQuery);
 	const libraryBooks = books.filter((book) => readingStatus[book.id]).filter(matchesQuery);
 	const readingBooks = books.filter((book) => readingStatus[book.id] === 'reading').filter(matchesQuery);
 
@@ -55,15 +59,19 @@ function App() {
 						: books;
 	const visibleBooks = selectedGenre === 'All' ? pageBooks : pageBooks.filter((book) => book.genre === selectedGenre);
 
-	function toggleFavorites(id: string) {
-		setFavoriteIds((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
-	}
-
 	function matchesQuery(book: Book) {
 		if (!trimmedQuery) {
 			return true;
 		}
 		return `${book.title} ${book.author}`.toLowerCase().includes(trimmedQuery.toLowerCase());
+	}
+
+	function toggleFavorites(book: Book) {
+		setSavedFavorites((current) =>
+			current.some((item) => item.id === book.id)
+				? current.filter((item) => item.id !== book.id)
+				: [...current, book],
+		);
 	}
 
 	function selectPage() {
@@ -121,9 +129,9 @@ function App() {
 	}, [trimmedQuery, page]);
 
 	useEffect(() => {
-		localStorage.setItem('favoriteIds', JSON.stringify(favoriteIds));
+		localStorage.setItem('savedFavorites', JSON.stringify(savedFavorites));
 		localStorage.setItem('readingStatus', JSON.stringify(readingStatus));
-	}, [favoriteIds, readingStatus]);
+	}, [savedFavorites, readingStatus]);
 
 	useEffect(() => {
 		getPopularBooks()
@@ -189,7 +197,7 @@ function App() {
 									book={book}
 									onOpen={setOpenBook}
 									onFavorite={toggleFavorites}
-									isFavorite={favoriteIds.includes(book.id)}
+									isFavorite={savedFavorites.some((item) => item.id === book.id)}
 								/>
 							))
 						)}
