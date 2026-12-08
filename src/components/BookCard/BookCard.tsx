@@ -5,9 +5,11 @@ import './BookCard.css';
 type BookCardProps = {
 	book: Book;
 	onOpen: (book: Book) => void;
+	isFavorite: boolean;
+	onFavorite: (id: string) => void;
 };
 
-function BookCard({ book, onOpen }: BookCardProps) {
+function BookCard({ book, onOpen, isFavorite, onFavorite }: BookCardProps) {
 	return (
 		<article className="book-card" onClick={() => onOpen(book)}>
 			<div className="book-card-cover-wrap">
@@ -18,11 +20,14 @@ function BookCard({ book, onOpen }: BookCardProps) {
 				)}
 				<button
 					type="button"
-					className="book-card-favorite"
+					className={isFavorite ? 'book-card-favorite is-active' : 'book-card-favorite'}
 					aria-label="Add to favorites"
-					onClick={(event) => event.stopPropagation()}
+					onClick={(event) => {
+						event.stopPropagation();
+						onFavorite(book.id);
+					}}
 				>
-					<Heart size={16} />
+					<Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} />
 				</button>
 			</div>
 			<h3>{book.title}</h3>

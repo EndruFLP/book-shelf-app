@@ -2,20 +2,32 @@ import './Sidebar.css';
 import logo from '../../assets/logo.svg';
 import books from '../../assets/books.svg';
 import { BookOpen, ChartColumn, Heart, House, Settings } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
-function Sidebar() {
+type SidebarProps = {
+	onNavigate: () => void;
+};
+
+function Sidebar({ onNavigate }: SidebarProps) {
 	return (
 		<aside className="sidebar">
 			<img src={logo} alt="Book Shelf" className="sidebar-logo" />
 			<nav className="sidebar-nav">
-				<button type="button" className="sidebar-item is-active">
+				<NavLink
+					to="/"
+					end
+					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+				>
 					<House size={20} />
 					Home
-				</button>
-				<button type="button" className="sidebar-item">
+				</NavLink>
+				<NavLink
+					to="/favorites"
+					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+				>
 					<Heart size={20} />
 					Favorites
-				</button>
+				</NavLink>
 				<button type="button" className="sidebar-item">
 					<BookOpen size={20} />
 					My Library

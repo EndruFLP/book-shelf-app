@@ -16,8 +16,8 @@ function BookModal({ book, onClose }: BookModalProps) {
 
 	useEffect(() => {
 		getBookDescription(book.id)
-			.then((text) => {
-				setDescription(text);
+			.then((desc) => {
+				setDescription(desc);
 			})
 			.finally(() => setIsLoading(false));
 	}, [book.id]);
