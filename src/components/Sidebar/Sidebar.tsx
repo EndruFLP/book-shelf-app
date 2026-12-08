@@ -30,14 +30,22 @@ function Sidebar({ onNavigate }: SidebarProps) {
 					<Heart size={20} />
 					Favorites
 				</NavLink>
-				<button type="button" className="sidebar-item">
+				<NavLink
+					to="/library"
+					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+					onClick={onNavigate}
+				>
 					<BookOpen size={20} />
 					My Library
-				</button>
-				<button type="button" className="sidebar-item">
+				</NavLink>
+				<NavLink
+					to="/reading"
+					className={({ isActive }) => (isActive ? 'sidebar-item is-active' : 'sidebar-item')}
+					onClick={onNavigate}
+				>
 					<ChartColumn size={20} />
 					Reading List
-				</button>
+				</NavLink>
 				<button type="button" className="sidebar-item">
 					<Settings size={20} />
 					Settings

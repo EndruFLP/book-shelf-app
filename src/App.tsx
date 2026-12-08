@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { getPopularBooks, searchBooks } from './services/bookApi';
 import type { Book, ReadingStatus } from './types/book';
 import BookCard from './components/BookCard/BookCard';
-import { Flame, Heart, Search } from 'lucide-react';
+import { BookOpen, ChartColumn, Flame, Heart, Search } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
 import BookModal from './components/BookModal/BookModal';
 import { useLocation } from 'react-router-dom';
@@ -29,24 +29,41 @@ function App() {
 	const [searchResults, setSearchResults] = useState<Book[] | null>(null);
 
 	const { pathname } = useLocation();
-	const page = pathname === '/favorites' ? 'favorites' : 'home';
+	const page =
+		pathname === '/favorites'
+			? 'favorites'
+			: pathname === '/library'
+				? 'library'
+				: pathname === '/reading'
+					? 'reading'
+					: 'home';
 	const trimmedQuery = query.trim();
-	const favoriteBooks = books.filter((book) => favoriteIds.includes(book.id));
+
+	const favoriteBooks = books.filter((book) => favoriteIds.includes(book.id)).filter(matchesQuery);
+	const libraryBooks = books.filter((book) => readingStatus[book.id]).filter(matchesQuery);
+	const readingBooks = books.filter((book) => readingStatus[book.id] === 'reading').filter(matchesQuery);
+
 	const pageBooks =
 		page === 'favorites'
-			? favoriteBooks.filter((book) => {
-					if (!trimmedQuery) {
-						return true;
-					}
-					return `${book.title} ${book.author}`.toLowerCase().includes(trimmedQuery.toLowerCase());
-				})
-			: trimmedQuery
-				? (searchResults ?? [])
-				: books;
+			? favoriteBooks
+			: page === 'library'
+				? libraryBooks
+				: page === 'reading'
+					? readingBooks
+					: trimmedQuery
+						? (searchResults ?? [])
+						: books;
 	const visibleBooks = selectedGenre === 'All' ? pageBooks : pageBooks.filter((book) => book.genre === selectedGenre);
 
 	function toggleFavorites(id: string) {
 		setFavoriteIds((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
+	}
+
+	function matchesQuery(book: Book) {
+		if (!trimmedQuery) {
+			return true;
+		}
+		return `${book.title} ${book.author}`.toLowerCase().includes(trimmedQuery.toLowerCase());
 	}
 
 	function selectPage() {
@@ -118,6 +135,34 @@ function App() {
 			});
 	}, []);
 
+	let title = 'Popular Books';
+	let icon = <Flame size={20} color="#ff8a3d" fill="var(--close)" />;
+	let emptyMessage = `No ${selectedGenre} books here.`;
+
+	if (page === 'favorites') {
+		title = 'Favorites';
+		icon = <Heart size={20} color="#ee4aa4" fill="#ee4aa4" />;
+	} else if (page === 'library') {
+		title = 'My Library';
+		icon = <BookOpen size={20} color="var(--accent)" />;
+	} else if (page === 'reading') {
+		title = 'Reading List';
+		icon = <ChartColumn size={20} color="var(--yellow)" />;
+	} else if (trimmedQuery) {
+		title = 'Search results';
+		icon = <Search size={20} color="var(--light-yellow)" fill="var(--text-muted)" />;
+	}
+
+	if (trimmedQuery) {
+		emptyMessage = 'No books found.';
+	} else if (page === 'favorites' && selectedGenre === 'All') {
+		emptyMessage = 'No Favorite books here.';
+	} else if (page === 'library' && selectedGenre === 'All') {
+		emptyMessage = 'No books in your library.';
+	} else if (page === 'reading' && selectedGenre === 'All') {
+		emptyMessage = 'No books in your reading list.';
+	}
+
 	return (
 		<div className="shell">
 			<Sidebar onNavigate={selectPage} />
@@ -129,28 +174,14 @@ function App() {
 				<GenreFilters selectedGenre={selectedGenre} onSelect={setSelectedGenre} />
 				<section className="book-list">
 					<h2>
-						{page === 'favorites' ? (
-							<Heart size={20} color="#ee4aa4" fill="#ee4aa4" />
-						) : trimmedQuery ? (
-							<Search size={20} color="var(--light-yellow)" fill="var(--text-muted)" />
-						) : (
-							<Flame size={20} color="#ff8a3d" fill="var(--close)" />
-						)}
-						<span>
-							{page === 'favorites' ? 'Favorites' : trimmedQuery ? 'Search results' : 'Popular Books'}
-						</span>
+						{icon}
+						<span>{title}</span>
 					</h2>
 					<div className="book-list-grid">
 						{isLoading ? (
 							<Spinner />
 						) : visibleBooks.length === 0 ? (
-							<p className="book-list-empty">
-								{trimmedQuery
-									? 'No books found.'
-									: page === 'favorites' && selectedGenre === 'All'
-										? 'No Favorite books here.'
-										: `No ${selectedGenre} books here.`}
-							</p>
+							<p className="book-list-empty">{emptyMessage}</p>
 						) : (
 							visibleBooks.map((book) => (
 								<BookCard

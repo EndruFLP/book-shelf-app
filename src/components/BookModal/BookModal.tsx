@@ -8,7 +8,7 @@ import Spinner from '../Spinner/Spinner';
 type BookModalProps = {
 	book: Book;
 	onClose: () => void;
-	status: ReadingStatus;
+	status: ReadingStatus | null;
 	onStatus: (status: ReadingStatus) => void;
 };
 
