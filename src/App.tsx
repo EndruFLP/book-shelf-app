@@ -17,10 +17,6 @@ function App() {
 	const [selectedGenre, setSelectedGenre] = useState('All');
 	const [isLoading, setIsLoading] = useState(true);
 	const [openBook, setOpenBook] = useState<Book | null>(null);
-	const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
-		const saved = localStorage.getItem('favoriteIds');
-		return saved ? JSON.parse(saved) : [];
-	});
 	const [savedFavorites, setSavedFavorites] = useState<Book[]>(() => {
 		const saved = localStorage.getItem('savedFavorites');
 		return saved ? JSON.parse(saved) : [];
