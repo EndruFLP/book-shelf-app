@@ -5,7 +5,7 @@ import HeroPanel from './components/HeroPanel/HeroPanel';
 import GenreFilters from './components/GenreFilters/GenreFilters';
 import { useEffect, useState } from 'react';
 import { getPopularBooks, searchBooks } from './services/bookApi';
-import type { Book } from './types/book';
+import type { Book, ReadingStatus } from './types/book';
 import BookCard from './components/BookCard/BookCard';
 import { Flame, Heart, Search } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
@@ -20,6 +20,10 @@ function App() {
 	const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
 		const saved = localStorage.getItem('favoriteIds');
 		return saved ? JSON.parse(saved) : [];
+	});
+	const [readingStatus, setReadingStatus] = useState<Record<string, ReadingStatus>>(() => {
+		const saved = localStorage.getItem('readingStatus');
+		return saved ? JSON.parse(saved) : {};
 	});
 	const [query, setQuery] = useState('');
 	const [searchResults, setSearchResults] = useState<Book[] | null>(null);
@@ -74,6 +78,17 @@ function App() {
 		setSearchResults(null);
 	}
 
+	function setBookStatus(id: string, status: ReadingStatus) {
+		setReadingStatus((current) => {
+			if (current[id] === status) {
+				const next = { ...current };
+				delete next[id];
+				return next;
+			}
+			return { ...current, [id]: status };
+		});
+	}
+
 	useEffect(() => {
 		if (!trimmedQuery || page === 'favorites') {
 			return;
@@ -90,7 +105,8 @@ function App() {
 
 	useEffect(() => {
 		localStorage.setItem('favoriteIds', JSON.stringify(favoriteIds));
-	}, [favoriteIds]);
+		localStorage.setItem('readingStatus', JSON.stringify(readingStatus));
+	}, [favoriteIds, readingStatus]);
 
 	useEffect(() => {
 		getPopularBooks()
@@ -148,7 +164,14 @@ function App() {
 						)}
 					</div>
 				</section>
-				{openBook && <BookModal book={openBook} onClose={() => setOpenBook(null)} />}
+				{openBook && (
+					<BookModal
+						book={openBook}
+						status={readingStatus[openBook.id] ?? null}
+						onStatus={(status) => setBookStatus(openBook.id, status)}
+						onClose={() => setOpenBook(null)}
+					/>
+				)}
 			</main>
 		</div>
 	);

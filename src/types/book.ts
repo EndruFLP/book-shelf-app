@@ -12,3 +12,5 @@ export type SearchResult = {
 	total: number;
 	books: Book[];
 };
+
+export type ReadingStatus = 'to-read' | 'reading' | 'read';
