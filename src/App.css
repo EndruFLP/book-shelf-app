@@ -94,3 +94,50 @@
 .scroll-top:hover {
 	background: var(--accent);
 }
+
+@media (max-width: 900px), (max-height: 520px) {
+	.shell {
+		flex-direction: column;
+	}
+
+	.content {
+		padding: 16px;
+	}
+
+	.content.has-scroll-top {
+		padding-right: 68px;
+		padding-bottom: 80px;
+	}
+
+	.book-list {
+		margin-top: 20px;
+	}
+
+	.book-list-grid {
+		gap: 12px;
+	}
+
+	.scroll-top {
+		right: 16px;
+		bottom: 16px;
+	}
+}
+
+@media (max-height: 520px) {
+	.content {
+		padding: 10px 12px;
+	}
+
+	.book-list {
+		margin-top: 12px;
+	}
+
+	.book-list h2 {
+		margin-bottom: 8px;
+		font-size: 18px;
+	}
+
+	.book-list-grid {
+		margin-top: 10px;
+	}
+}

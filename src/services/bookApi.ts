@@ -52,14 +52,13 @@ function toBook(doc: SearchDoc): Book {
 
 export async function searchBooks(query: string): Promise<SearchResult> {
 	const response = await fetch(
-		`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
+		`https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=20&fields=key,title,author_name,cover_i,ratings_average,ratings_count,subject`,
 	);
 	if (!response.ok) {
 		throw new Error('Search failed!');
 	}
 
 	const data: SearchResponse = await response.json();
-	console.log('ALL BOOKS=====', data);
 
 	return {
 		total: data.numFound,
@@ -90,7 +89,6 @@ export async function getBookDescription(id: string): Promise<string | null> {
 		throw new Error('Book failed!');
 	}
 	const data: WorkResponse = await response.json();
-	console.log('DESCRIPTION=====', data);
 	if (!data.description) {
 		return null;
 	}

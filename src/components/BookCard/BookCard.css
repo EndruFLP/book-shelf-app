@@ -131,3 +131,58 @@
 .book-card-favorite.is-active {
 	color: #ee4aa4;
 }
+
+@media (max-width: 560px) {
+	.book-card {
+		width: calc((100% - 12px) / 2);
+	}
+
+	.book-card-meta {
+		flex-wrap: wrap;
+		row-gap: 6px;
+	}
+
+	.book-card-genre {
+		padding: 3px 8px;
+		font-size: 12px;
+	}
+}
+
+@media (max-height: 520px) {
+	.book-card {
+		width: calc((100% - 36px) / 4);
+		padding: 8px 8px 10px;
+	}
+
+	.book-card h3 {
+		margin-top: 8px;
+		font-size: 13px;
+	}
+
+	.book-card p {
+		font-size: 13px;
+	}
+
+	.book-card-meta {
+		flex-wrap: wrap;
+		row-gap: 4px;
+		margin-top: 6px;
+		font-size: 12px;
+	}
+
+	.book-card-genre {
+		padding: 3px 8px;
+		font-size: 11px;
+	}
+
+	.book-card-favorite {
+		width: 30px;
+		height: 30px;
+	}
+}
+
+@media (max-height: 520px) and (min-width: 700px) {
+	.book-card {
+		width: calc((100% - 48px) / 5);
+	}
+}

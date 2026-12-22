@@ -82,3 +82,38 @@
 	background: var(--accent);
 	color: var(--text);
 }
+
+@media (max-width: 900px), (max-height: 520px) {
+	.book-modal {
+		width: calc(100% - 24px);
+		max-height: calc(100% - 24px);
+		padding: 20px 16px;
+	}
+
+	.book-modal h2 {
+		font-size: 20px;
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+
+	.book-modal p {
+		font-size: 15px;
+	}
+}
+
+@media (max-height: 520px) {
+	.book-modal {
+		width: min(560px, calc(100% - 32px));
+		max-height: calc(100% - 16px);
+		padding: 16px 14px;
+	}
+
+	.book-modal h2 {
+		font-size: 18px;
+	}
+
+	.book-modal p {
+		margin-top: 12px;
+		font-size: 14px;
+	}
+}

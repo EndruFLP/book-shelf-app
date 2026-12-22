@@ -1,6 +1,5 @@
 import { Search, X } from 'lucide-react';
 import './SearchBar.css';
-import GenresButton from '../GenresButton/GenresButton';
 
 type SearchBarProps = {
 	value: string;
@@ -25,8 +24,6 @@ function SearchBar({ value, onChange, onDelete }: SearchBarProps) {
 			) : (
 				''
 			)}
-
-			<GenresButton />
 		</div>
 	);
 }

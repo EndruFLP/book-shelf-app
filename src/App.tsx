@@ -5,7 +5,7 @@ import HeroPanel from './components/HeroPanel/HeroPanel';
 import GenreFilters from './components/GenreFilters/GenreFilters';
 import { useEffect, useRef, useState } from 'react';
 import { getBooks, searchBooks } from './services/bookApi';
-import type { Book, ReadingStatus } from './types/book';
+import type { Book, ReadingStatus, SavedReading } from './types/book';
 import BookCard from './components/BookCard/BookCard';
 import { ArrowUp, BookOpen, ChartColumn, Heart, Library, Search } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
@@ -21,8 +21,8 @@ function App() {
 		const saved = localStorage.getItem('savedFavorites');
 		return saved ? JSON.parse(saved) : [];
 	});
-	const [readingStatus, setReadingStatus] = useState<Record<string, ReadingStatus>>(() => {
-		const saved = localStorage.getItem('readingStatus');
+	const [savedReading, setSavedReading] = useState<Record<string, SavedReading>>(() => {
+		const saved = localStorage.getItem('savedReading');
 		return saved ? JSON.parse(saved) : {};
 	});
 	const [query, setQuery] = useState('');
@@ -33,6 +33,7 @@ function App() {
 	const [showScrollTop, setShowScrollTop] = useState(false);
 	const contentRef = useRef<HTMLElement>(null);
 	const topbarRef = useRef<HTMLElement>(null);
+	const bookListRef = useRef<HTMLElement>(null);
 
 	const { pathname } = useLocation();
 	const page =
@@ -46,8 +47,13 @@ function App() {
 	const trimmedQuery = query.trim();
 
 	const favoriteBooks = savedFavorites.filter(matchesQuery);
-	const libraryBooks = books.filter((book) => readingStatus[book.id]).filter(matchesQuery);
-	const readingBooks = books.filter((book) => readingStatus[book.id] === 'reading').filter(matchesQuery);
+	const libraryBooks = Object.values(savedReading)
+		.map((entry) => entry.book)
+		.filter(matchesQuery);
+	const readingBooks = Object.values(savedReading)
+		.filter((entry) => entry.status === 'reading')
+		.map((entry) => entry.book)
+		.filter(matchesQuery);
 
 	const pageBooks =
 		page === 'favorites'
@@ -86,7 +92,7 @@ function App() {
 	function handleSearch(value: string) {
 		setQuery(value);
 
-		if (page === 'favorites') {
+		if (page !== 'home') {
 			return;
 		}
 
@@ -105,19 +111,23 @@ function App() {
 		setSearchResults(null);
 	}
 
-	function setBookStatus(id: string, status: ReadingStatus) {
-		setReadingStatus((current) => {
-			if (current[id] === status) {
+	function setBookStatus(book: Book, status: ReadingStatus) {
+		setSavedReading((current) => {
+			if (current[book.id]?.status === status) {
 				const next = { ...current };
-				delete next[id];
+				delete next[book.id];
 				return next;
 			}
-			return { ...current, [id]: status };
+			return { ...current, [book.id]: { book, status } };
 		});
 	}
 
+	function scrollTo(element: HTMLElement | null) {
+		element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	}
+
 	useEffect(() => {
-		if (!trimmedQuery || page === 'favorites') {
+		if (!trimmedQuery || page !== 'home') {
 			return;
 		}
 
@@ -132,8 +142,8 @@ function App() {
 
 	useEffect(() => {
 		localStorage.setItem('savedFavorites', JSON.stringify(savedFavorites));
-		localStorage.setItem('readingStatus', JSON.stringify(readingStatus));
-	}, [savedFavorites, readingStatus]);
+		localStorage.setItem('savedReading', JSON.stringify(savedReading));
+	}, [savedFavorites, savedReading]);
 
 	useEffect(() => {
 		const content = contentRef.current;
@@ -219,15 +229,15 @@ function App() {
 				<header className="topbar" ref={topbarRef}>
 					<SearchBar value={query} onChange={handleSearch} onDelete={handleDelete} />
 				</header>
-				<HeroPanel />
+				<HeroPanel onExplore={() => scrollTo(bookListRef.current)} />
 				<GenreFilters selectedGenre={selectedGenre} onSelect={setSelectedGenre} />
-				<section className="book-list">
+				<section className="book-list" ref={bookListRef}>
 					<h2>
 						{icon}
 						<span>{title}</span>
 					</h2>
 					<div className="book-list-grid">
-						{isLoading ? (
+						{page === 'home' && isLoading ? (
 							<Spinner />
 						) : visibleBooks.length === 0 ? (
 							<p className="book-list-empty">{emptyMessage}</p>
@@ -257,8 +267,8 @@ function App() {
 				{openBook && (
 					<BookModal
 						book={openBook}
-						status={readingStatus[openBook.id] ?? null}
-						onStatus={(status) => setBookStatus(openBook.id, status)}
+						status={savedReading[openBook.id]?.status ?? null}
+						onStatus={(status) => setBookStatus(openBook, status)}
 						onClose={() => setOpenBook(null)}
 					/>
 				)}

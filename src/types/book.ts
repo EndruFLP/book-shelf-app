@@ -14,3 +14,8 @@ export type SearchResult = {
 };
 
 export type ReadingStatus = 'to-read' | 'reading' | 'read';
+
+export type SavedReading = {
+	book: Book;
+	status: ReadingStatus;
+};

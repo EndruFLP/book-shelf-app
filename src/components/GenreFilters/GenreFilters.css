@@ -24,3 +24,25 @@
 	background: var(--accent);
 	color: var(--text);
 }
+
+@media (max-width: 900px), (max-height: 520px) {
+	.genre-filters {
+		flex-wrap: nowrap;
+		gap: 8px;
+		margin-top: 12px;
+		padding-bottom: 4px;
+		overflow-x: auto;
+	}
+
+	.genre-chip {
+		flex: 0 0 auto;
+		padding: 6px 12px;
+		font-size: 14px;
+	}
+}
+
+@media (max-height: 520px) {
+	.genre-filters {
+		margin-top: 8px;
+	}
+}

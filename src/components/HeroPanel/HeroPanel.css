@@ -47,3 +47,32 @@
 .hero-panel-button:hover {
 	background: var(--light-yellow);
 }
+
+@media (max-width: 900px), (max-height: 520px) {
+	.hero-panel {
+		min-height: 0;
+		margin-top: 16px;
+		padding: 20px;
+		border-radius: 18px;
+	}
+
+	.hero-panel h1 {
+		font-size: 32px;
+	}
+
+	.hero-panel p {
+		max-width: none;
+		font-size: 14px;
+	}
+
+	.hero-panel-button {
+		margin-top: 16px;
+		font-size: 16px;
+	}
+}
+
+@media (max-height: 520px) {
+	.hero-panel {
+		display: none;
+	}
+}

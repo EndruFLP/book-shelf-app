@@ -1,7 +1,7 @@
 import './Sidebar.css';
 import logo from '../../assets/logo.svg';
 import books from '../../assets/books.svg';
-import { BookOpen, ChartColumn, Heart, House, Settings } from 'lucide-react';
+import { BookOpen, ChartColumn, Heart, House } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 type SidebarProps = {
@@ -46,10 +46,6 @@ function Sidebar({ onNavigate }: SidebarProps) {
 					<ChartColumn size={20} />
 					Reading List
 				</NavLink>
-				<button type="button" className="sidebar-item">
-					<Settings size={20} />
-					Settings
-				</button>
 			</nav>
 			<div className="sidebar-footer">
 				<img src={books} alt="" className="sidebar-books" />
