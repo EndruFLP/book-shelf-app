@@ -11,6 +11,11 @@
 	overflow-y: auto;
 }
 
+.content.has-scroll-top {
+	padding-right: 96px;
+	padding-bottom: 96px;
+}
+
 .topbar {
 	display: flex;
 	align-items: center;
@@ -67,4 +72,25 @@
 .load-more:disabled {
 	cursor: default;
 	opacity: 0.7;
+}
+
+.scroll-top {
+	position: fixed;
+	right: 32px;
+	bottom: 32px;
+	z-index: 15;
+	width: 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	border-radius: 999px;
+	background: var(--light-accent);
+	color: var(--text);
+	cursor: pointer;
+}
+
+.scroll-top:hover {
+	background: var(--accent);
 }

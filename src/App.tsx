@@ -3,11 +3,11 @@ import Sidebar from './components/Sidebar/Sidebar';
 import SearchBar from './components/SearchBar/SearchBar';
 import HeroPanel from './components/HeroPanel/HeroPanel';
 import GenreFilters from './components/GenreFilters/GenreFilters';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getBooks, searchBooks } from './services/bookApi';
 import type { Book, ReadingStatus } from './types/book';
 import BookCard from './components/BookCard/BookCard';
-import { BookOpen, ChartColumn, Heart, Library, Search } from 'lucide-react';
+import { ArrowUp, BookOpen, ChartColumn, Heart, Library, Search } from 'lucide-react';
 import Spinner from './components/Spinner/Spinner';
 import BookModal from './components/BookModal/BookModal';
 import { useLocation } from 'react-router-dom';
@@ -30,6 +30,9 @@ function App() {
 	const [bookPage, setBookPage] = useState(1);
 	const [totalBooks, setTotalBooks] = useState(0);
 	const [isLoadingMore, setIsLoadingMore] = useState(false);
+	const [showScrollTop, setShowScrollTop] = useState(false);
+	const contentRef = useRef<HTMLElement>(null);
+	const topbarRef = useRef<HTMLElement>(null);
 
 	const { pathname } = useLocation();
 	const page =
@@ -133,6 +136,27 @@ function App() {
 	}, [savedFavorites, readingStatus]);
 
 	useEffect(() => {
+		const content = contentRef.current;
+		const topbar = topbarRef.current;
+		if (!content || !topbar) {
+			return;
+		}
+
+		const onScroll = () => {
+			const contentTop = content.getBoundingClientRect().top;
+			const topbarBottom = topbar.getBoundingClientRect().bottom;
+			setShowScrollTop(topbarBottom < contentTop);
+		};
+
+		content.addEventListener('scroll', onScroll);
+		return () => content.removeEventListener('scroll', onScroll);
+	}, []);
+
+	function scrollToTop() {
+		contentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+
+	useEffect(() => {
 		getBooks(1)
 			.then((result) => {
 				setBooks(result.books);
@@ -191,8 +215,8 @@ function App() {
 	return (
 		<div className="shell">
 			<Sidebar onNavigate={selectPage} />
-			<main className="content">
-				<header className="topbar">
+			<main className={showScrollTop ? 'content has-scroll-top' : 'content'} ref={contentRef}>
+				<header className="topbar" ref={topbarRef}>
 					<SearchBar value={query} onChange={handleSearch} onDelete={handleDelete} />
 				</header>
 				<HeroPanel />
@@ -225,6 +249,11 @@ function App() {
 						</button>
 					)}
 				</section>
+				{showScrollTop && (
+					<button type="button" className="scroll-top" onClick={scrollToTop} aria-label="Back to top">
+						<ArrowUp size={20} />
+					</button>
+				)}
 				{openBook && (
 					<BookModal
 						book={openBook}
